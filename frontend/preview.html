@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101513" />
+    <meta name="description" content="Generate 3D models from text in VIRTUCRAFT AI." />
+    <title>VIRTUCRAFT AI | 3D Generator</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/preview.js"></script>
+  </head>
+  <body>
+    <main class="auth-shell" id="auth-view">
+      <section class="brand-panel" aria-label="VIRTUCRAFT AI">
+        <a class="brand" href="/landing" aria-label="VIRTUCRAFT AI home"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>VIRTUCRAFT<span class="brand-ai"> AI</span></span></a>
+        <div class="brand-copy"><p class="eyebrow">A new dimension of making</p><h1>Ideas take<br />shape here.</h1><p>One workspace for the things you imagine in three dimensions.</p></div>
+        <div class="visual-field" aria-hidden="true"><div class="orbit orbit-one"><span></span></div><div class="orbit orbit-two"><span></span></div><div class="solid-core"><i></i><b></b></div><div class="visual-label">VOLUME STUDY <span>01 / 03</span></div></div>
+        <p class="panel-foot">DESIGNED FOR SPATIAL CREATORS <span>© 2026</span></p>
+      </section>
+      <section class="form-panel">
+        <div class="form-wrap">
+          <div class="mobile-brand"><a class="brand" href="/landing" aria-label="VIRTUCRAFT AI home"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>VIRTUCRAFT<span class="brand-ai"> AI</span></span></a></div>
+          <p class="eyebrow">Your studio, ready</p>
+          <h2 id="form-title">Sign in to VIRTUCRAFT</h2>
+          <p class="form-subtitle" id="form-subtitle">Continue to your personal workspace.</p>
+          <div class="mode-switch" role="tablist" aria-label="Account access">
+            <button type="button" role="tab" aria-selected="true" class="active" data-mode="login">Sign in</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="register">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label class="field register-field" hidden><span>Name</span><input autocomplete="name" maxlength="80" name="displayName" placeholder="Your name" /></label>
+            <label class="field"><span>Email address</span><input autocomplete="email" name="email" placeholder="name@example.com" required type="email" /></label>
+            <label class="field"><span>Password <small id="password-hint"></small></span><input autocomplete="current-password" name="password" placeholder="Enter your password" required type="password" /></label>
+            <p class="form-message error" id="error-message" role="alert" hidden></p>
+            <p class="form-message" id="status-message" role="status" hidden></p>
+            <button class="button button-primary" id="submit-button" type="submit"><span id="submit-label">Sign in</span><span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+        <p class="page-foot">SECURE ACCOUNT ACCESS <span>·</span> VIRTUCRAFT AI</p>
+      </section>
+    </main>
+    <main class="studio-shell" id="studio-view" hidden>
+      <header class="studio-header">
+        <a class="brand" href="/landing" aria-label="VIRTUCRAFT AI home"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>VIRTUCRAFT<span class="brand-ai"> AI</span></span></a>
+        <div class="studio-account"><a class="studio-nav-link" href="/dashboard">Dashboard</a><a class="studio-nav-link" href="/model-library">10K Library</a><a class="studio-nav-link" href="/projects">My Models</a><a class="studio-nav-link" href="/editor-preview">3D Editor</a><a class="studio-nav-link" href="/profile">Profile</a><span id="account-email"></span><button class="sign-out-button" id="sign-out" type="button">Sign out</button></div>
+      </header>
+      <div class="studio-layout">
+        <aside class="studio-rail">
+          <p class="eyebrow">CREATE</p>
+          <button class="studio-new" id="new-generation" type="button"><span aria-hidden="true">+</span> New model</button>
+          <div class="rail-history"><p class="rail-label">LATEST GENERATION</p><p id="history-prompt">No models yet</p><span id="history-status">READY FOR A PROMPT</span></div>
+          <p class="rail-foot">TRELLIS TEXT TO 3D <span>·</span> GLB</p>
+        </aside>
+        <section class="studio-content">
+          <div class="studio-title"><p class="eyebrow">TEXT TO 3D <span class="provider-chip">TRELLIS TEXT</span></p><h1>What are we making?</h1><p>Describe the object you want to bring into three dimensions.</p></div>
+          <form class="prompt-form" id="generator-form">
+            <label class="prompt-label" for="model-prompt">MODEL DESCRIPTION</label>
+            <textarea id="model-prompt" name="prompt" maxlength="800" placeholder="A small ceramic teapot with a curved handle, matte forest-green glaze, and a short spout" required></textarea>
+            <div class="prompt-footer"><span><span id="prompt-count">0</span> / 800</span><span>SELF-HOSTED MODEL <i></i> GLB</span></div>
+            <p class="form-message error" id="generation-error" role="alert" hidden></p>
+            <button class="button button-primary generate-button" id="generate-button" type="submit"><span id="generate-label">Generate 3D model</span><span aria-hidden="true">↗</span></button>
+            <button class="local-demo-button" id="procedural-preview" type="button">Build local demo model <span>NOT AI · RUNS ON THIS PC</span></button>
+          </form>
+          <section class="generation-panel" id="generation-panel" aria-live="polite" hidden>
+            <div class="generation-topline"><div><p class="eyebrow" id="generation-eyebrow">GENERATION</p><h2 id="generation-title">Waiting for provider</h2></div><span class="provider-chip" id="generation-percent">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="generation-meta"><span id="generation-status">PENDING</span><span id="generation-progress-copy">0% complete</span></div>
+            <div class="model-result" id="model-result" hidden>
+              <img id="model-thumbnail" alt="Generated model preview" />
+              <div class="model-result-details"><p class="eyebrow">MODEL READY</p><h3 id="result-prompt"></h3><div class="model-result-actions"><a class="download-link" id="open-model-editor" href="/editor-preview">Open in editor <span aria-hidden="true">↗</span></a><a class="download-link" id="download-model" href="#" target="_blank" rel="noreferrer">Download GLB <span aria-hidden="true">↓</span></a></div></div>
+            </div>
+            <p class="form-message error" id="task-error" role="alert" hidden></p>
+          </section>
+          <div class="workspace-empty" id="workspace-empty"><span>01 <i>/</i> 3D</span><div class="empty-mesh" aria-hidden="true"><i></i><b></b></div><p>Your next object starts with a thought.</p></div>
+          <p class="workspace-foot">GENERATION STATUS AND PREVIEW ARE RETURNED BY THE PROVIDER</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

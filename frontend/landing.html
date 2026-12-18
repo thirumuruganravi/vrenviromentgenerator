@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101513" />
+    <meta name="description" content="VIRTUCRAFT AI self-hosted text-to-3D workspace." />
+    <title>VIRTUCRAFT AI | Spatial workspace</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
+    </script>
+    <script type="module" src="/src/landing.js"></script>
+  </head>
+  <body class="landing-page">
+    <header class="landing-header">
+      <a class="brand" href="/landing" aria-label="VIRTUCRAFT AI"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>VIRTUCRAFT<span class="brand-ai"> AI</span></span></a>
+      <nav class="landing-nav" aria-label="Main navigation"><a href="/login">Sign in</a><a class="landing-nav-primary" href="/register">Create account <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main>
+      <section class="landing-hero">
+        <div class="landing-stage" id="landing-stage" aria-label="Interactive sample 3D chair model"></div>
+        <div class="landing-grid" aria-hidden="true"></div>
+        <div class="landing-copy">
+          <p class="eyebrow">A SELF-HOSTED SPATIAL WORKSPACE</p>
+          <h1>VIRTUCRAFT AI</h1>
+          <p class="landing-description">Describe an object. Generate a 3D asset. Refine and export it from one workspace.</p>
+          <div class="landing-cta"><a class="button button-primary" href="/register">Create account <span aria-hidden="true">↗</span></a><a class="landing-secondary" href="/login">Sign in</a></div>
+          <p class="engine-status"><span aria-hidden="true"></span> TRELLIS WORKER REQUIRED FOR GENERATION</p>
+        </div>
+        <div class="sample-caption"><span>INTERACTIVE VIEWPORT SAMPLE</span><span>NOT AI-GENERATED</span></div>
+        <a class="landing-next" href="#workspace">EXPLORE THE WORKSPACE <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="landing-workflow" id="workspace">
+        <div><p class="eyebrow">WORKFLOW</p><h2>From prompt to editable asset.</h2></div>
+        <div class="workflow-steps"><span><b>01</b> Describe</span><i aria-hidden="true">→</i><span><b>02</b> Generate</span><i aria-hidden="true">→</i><span><b>03</b> Refine & export</span></div>
+      </section>
+    </main>
+    <footer class="landing-footer"><span>VIRTUCRAFT AI</span><span>SELF-HOSTED TRELLIS · GLB / GLTF</span><span><a href="/profile">PROFILE</a></span></footer>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101513" />
+    <meta name="description" content="Manage your VIRTUCRAFT AI account." />
+    <title>VIRTUCRAFT AI | Profile</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/profile.js"></script>
+  </head>
+  <body class="projects-page">
+    <header class="studio-header">
+      <a class="brand" href="/workspace-preview" aria-label="VIRTUCRAFT AI generator"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>VIRTUCRAFT<span class="brand-ai"> AI</span></span></a>
+      <div class="studio-account"><a class="studio-nav-link" href="/dashboard">Dashboard</a><a class="studio-nav-link" href="/workspace-preview">Generator</a><a class="studio-nav-link" href="/projects">My Models</a><a class="studio-nav-link" href="/editor-preview">3D Editor</a><button class="sign-out-button" id="sign-out" type="button">Sign out</button></div>
+    </header>
+    <main class="profile-content">
+      <div class="projects-heading"><div><p class="eyebrow">ACCOUNT</p><h1>Your profile</h1><p>Manage your workspace identity.</p></div></div>
+      <section class="profile-section">
+        <div class="profile-avatar" id="profile-avatar" aria-hidden="true">VC</div>
+        <div class="profile-details">
+          <p class="eyebrow">PERSONAL INFORMATION</p>
+          <form id="profile-form">
+            <label class="field profile-field"><span>Display name</span><input id="display-name" name="displayName" maxlength="80" required disabled /></label>
+            <label class="field profile-field"><span>Email address</span><input id="email-address" name="email" type="email" disabled /></label>
+            <p class="form-message" id="profile-message" role="status" hidden></p>
+            <p class="form-message error" id="profile-error" role="alert" hidden></p>
+            <div class="profile-actions"><button class="small-action" id="edit-profile" type="button">Edit name</button><button class="button button-primary profile-save" id="save-profile" type="submit" hidden>Save changes</button></div>
+          </form>
+          <div class="profile-meta"><span>ACCOUNT ID</span><code id="account-id">—</code></div>
+          <div class="profile-meta"><span>ACCESS ROLE</span><code id="account-role">—</code></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

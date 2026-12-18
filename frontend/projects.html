@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101513" />
+    <meta name="description" content="Your VIRTUCRAFT AI generated models." />
+    <title>VIRTUCRAFT AI | My Models</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/projects.js"></script>
+  </head>
+  <body class="projects-page">
+    <header class="studio-header">
+      <a class="brand" href="/workspace-preview" aria-label="VIRTUCRAFT AI generator"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>VIRTUCRAFT<span class="brand-ai"> AI</span></span></a>
+      <div class="studio-account"><a class="studio-nav-link" href="/dashboard">Dashboard</a><a class="studio-nav-link" href="/model-library">10K Library</a><a class="studio-nav-link" href="/workspace-preview">Generator</a><a class="studio-nav-link" href="/editor-preview">3D Editor</a><a class="studio-nav-link" href="/profile">Profile</a><span id="account-email"></span><button class="sign-out-button" id="sign-out" type="button">Sign out</button></div>
+    </header>
+    <main class="projects-content">
+      <div class="projects-heading"><div><p class="eyebrow">LIBRARY</p><h1>My models</h1><p>Your generated 3D assets and their latest status.</p></div><a class="button button-primary new-model-link" href="/workspace-preview">+ New model</a></div>
+      <section class="library-toolbar" aria-label="Model filters">
+        <label class="search-field"><span aria-hidden="true">⌕</span><input id="search-models" type="search" placeholder="Search prompts" aria-label="Search prompts" /></label>
+        <label class="status-filter"><span>Status</span><select id="status-filter"><option value="all">All models</option><option value="active">In progress</option><option value="ready">Ready</option><option value="failed">Failed</option></select></label>
+        <span class="model-count" id="model-count">0 MODELS</span>
+      </section>
+      <section class="model-list" aria-label="Generated models">
+        <div class="model-list-header"><span>MODEL</span><span>STATUS</span><span>CREATED</span><span>ACTIONS</span></div>
+        <div id="model-rows"></div>
+        <div class="library-state" id="library-state"><span class="empty-mesh" aria-hidden="true"></span><h2>Loading your models</h2><p>Fetching your generation history.</p></div>
+      </section>
+      <p class="library-foot">MODEL FILES ARE SERVED BY YOUR CONFIGURED TRELLIS WORKER</p>
+    </main>
+  </body>
+</html>
