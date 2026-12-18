@@ -35,13 +35,13 @@ Generation JSON: `{"prompt":"A small ceramic teapot with a curved handle"}`. The
 
 ### Database
 
-`backend/src/main/resources/schema.sql` creates `users` and `generation_jobs` on MySQL startup. JPA uses `ddl-auto=validate`, so it checks the schema instead of mutating it. Set database connection settings with `DATABASE_URL`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD`. The `dev` profile uses temporary in-memory H2 instead.
+`backend/src/main/resources/schema.sql` creates `users` and `generation_jobs` on MySQL startup. JPA uses `ddl-auto=validate`, so it checks the schema instead of mutating it. Set database connection settings with `DATABASE_URL`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD`. The `dev` profile uses a persistent local H2 database in `backend/data/virtu_craft.mv.db`.
 
 ### Run locally
 
 Prerequisites for the web/API demo: Java 21 and Maven 3.9+. MySQL 8+ is used outside the `dev` profile. Real self-hosted inference additionally requires a separate Linux host with NVIDIA CUDA and at least 16GB VRAM; this Windows workstation has Intel UHD graphics and cannot run TRELLIS locally.
 
-1. Start the local API and its temporary H2 dev database: `backend/run-dev.ps1` from PowerShell in the repository root. Accounts and jobs reset when the backend stops.
+1. Start the local API and its persistent H2 dev database: `backend/run-dev.ps1` from PowerShell in the repository root. Accounts and jobs remain available across backend restarts.
 2. In a second terminal, start the dependency-free frontend: `node frontend/preview-server.cjs` from the repository root.
 3. Open `http://localhost:5173/landing`, create an account, and use the generator, dashboard, library, profile, and editor pages.
 
