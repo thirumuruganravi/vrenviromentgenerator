@@ -128,7 +128,7 @@ export default function App() {
               <input autoComplete="email" name="email" onChange={updateField} placeholder="name@example.com" required type="email" value={fields.email} />
             </label>
             <label className="field">
-              <span>Password <small>{mode === 'register' ? '12 characters minimum' : ''}</small></span>
+              <span>Password <small>{mode === 'register' ? '8 characters minimum' : ''}</small></span>
               <input autoComplete={mode === 'register' ? 'new-password' : 'current-password'} minLength={mode === 'register' ? 12 : undefined} name="password" onChange={updateField} placeholder="Enter your password" required type="password" value={fields.password} />
             </label>
             {error && <p className="form-message error" role="alert">{error}</p>}

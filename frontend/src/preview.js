@@ -22,9 +22,9 @@ function setMode(nextMode) {
   });
   registerField.hidden = !registering;
   registerField.querySelector('input').required = registering;
-  passwordInput.minLength = registering ? 12 : 0;
+  passwordInput.minLength = registering ? 8 : 0;
   passwordInput.autocomplete = registering ? 'new-password' : 'current-password';
-  document.querySelector('#password-hint').textContent = registering ? '12 characters minimum' : '';
+  document.querySelector('#password-hint').textContent = registering ? '8 characters minimum' : '';
   document.querySelector('#form-title').textContent = registering ? 'Create your account' : 'Sign in to VIRTUCRAFT';
   document.querySelector('#form-subtitle').textContent = registering ? 'Set up your personal workspace.' : 'Continue to your personal workspace.';
   document.querySelector('#submit-label').textContent = registering ? 'Create account' : 'Sign in';
@@ -59,6 +59,21 @@ form.addEventListener('submit', async (event) => {
   const label = document.querySelector('#submit-label');
   const values = new FormData(form);
   const body = Object.fromEntries(values.entries());
+  if (mode === 'register') {
+    if (!body.displayName?.trim()) {
+      showMessage(document.querySelector('#error-message'), 'Enter your display name.');
+      return;
+    }
+    if (!body.email?.trim()) {
+      showMessage(document.querySelector('#error-message'), 'Enter a valid email address.');
+      return;
+    }
+    if (String(body.password || '').length < 8) {
+      showMessage(document.querySelector('#error-message'), 'Password must contain at least 8 characters.');
+      passwordInput.focus();
+      return;
+    }
+  }
   button.disabled = true;
   label.textContent = 'Please wait…';
   showMessage(document.querySelector('#error-message'), '');
