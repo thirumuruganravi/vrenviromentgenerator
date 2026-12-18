@@ -47,7 +47,11 @@ async function apiRequest(path, options = {}) {
     headers: { 'Content-Type': 'application/json', ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}) },
   });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.message || 'The request could not be completed.');
+  if (!response.ok) {
+    const error = new Error(payload.message || `Request failed (${response.status}).`);
+    error.status = response.status;
+    throw error;
+  }
   return payload;
 }
 
@@ -87,7 +91,15 @@ form.addEventListener('submit', async (event) => {
     showSession(result.user, result.accessToken);
   } catch (error) {
     const detail = error instanceof TypeError
-      ? 'Cannot reach the API at localhost:8080. Start the Spring Boot backend to sign in.'
+      ? 'Cannot reach the API. Restart the backend and refresh this page.'
+      : error.status === 409
+      ? 'An account with this email already exists. Use Sign in instead.'
+      : error.status === 401
+      ? 'Invalid email or password.'
+      : error.status === 502 || error.status === 503
+      ? 'Backend is unavailable. Restart the Spring Boot server and try again.'
+      : error.status
+      ? `${error.message || 'The request failed.'} (HTTP ${error.status})`
       : error.message;
     showMessage(document.querySelector('#error-message'), detail);
   } finally {
